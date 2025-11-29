@@ -1,0 +1,285 @@
+{
+  "descripcion": "Base de Datos del Portal Educativo - Colegio San José",
+  "fecha_creacion": "2025-11-24",
+  
+  "usuarios": {
+    "administradores": [
+      {
+        "usuario": "admin",
+        "contraseña": "admin123",
+        "rol": "admin",
+        "nombre_completo": "Juan Pérez"
+      },
+      {
+        "usuario": "director",
+        "contraseña": "director123",
+        "rol": "admin",
+        "nombre_completo": "María González"
+      }
+    ],
+    "maestros": [
+      {
+        "usuario": "maestro1",
+        "contraseña": "maestro123",
+        "rol": "maestro",
+        "nombre_completo": "Carlos Rodríguez"
+      },
+      {
+        "usuario": "maestro2",
+        "contraseña": "maestro123",
+        "rol": "maestro",
+        "nombre_completo": "Ana Martínez"
+      },
+      {
+        "usuario": "profesor",
+        "contraseña": "profesor123",
+        "rol": "maestro",
+        "nombre_completo": "Luis Fernández"
+      }
+    ],
+    "estudiantes": [
+      {
+        "usuario": "estudiante1",
+        "contraseña": "est123",
+        "rol": "estudiante",
+        "nombre_completo": "Pedro Sánchez"
+      },
+      {
+        "usuario": "estudiante2",
+        "contraseña": "est123",
+        "rol": "estudiante",
+        "nombre_completo": "Laura Torres"
+      },
+      {
+        "usuario": "alumno",
+        "contraseña": "alumno123",
+        "rol": "estudiante",
+        "nombre_completo": "Sofia Ramírez"
+      }
+    ]
+  },
+  
+  "eventos": [
+    {
+      "id": 1,
+      "titulo": "Reunión de Padres de Familia",
+      "descripcion": "Reunión informativa sobre el progreso académico del segundo trimestre",
+      "fecha": "2025-12-05",
+      "hora": "18:00",
+      "lugar": "Auditorio Principal",
+      "tipo": "reunion",
+      "dirigido_a": ["padres", "maestros"],
+      "creado_por": "admin",
+      "fecha_creacion": "2025-11-20",
+      "estado": "programado"
+    },
+    {
+      "id": 2,
+      "titulo": "Feria de Ciencias 2025",
+      "descripcion": "Exposición de proyectos científicos de los estudiantes de todos los grados",
+      "fecha": "2025-12-15",
+      "hora": "09:00",
+      "lugar": "Patio Central",
+      "tipo": "evento_academico",
+      "dirigido_a": ["estudiantes", "maestros", "padres"],
+      "creado_por": "maestro1",
+      "fecha_creacion": "2025-11-18",
+      "estado": "programado"
+    },
+    {
+      "id": 3,
+      "titulo": "Vacaciones de Invierno",
+      "descripcion": "Periodo vacacional de fin de año",
+      "fecha": "2025-12-20",
+      "fecha_fin": "2026-01-06",
+      "tipo": "vacaciones",
+      "dirigido_a": ["estudiantes", "maestros"],
+      "creado_por": "director",
+      "fecha_creacion": "2025-11-15",
+      "estado": "programado"
+    }
+  ],
+  
+  "noticias": [
+    {
+      "id": 1,
+      "titulo": "Nuevo Laboratorio de Computación",
+      "contenido": "El colegio ha inaugurado un moderno laboratorio de computación equipado con 30 computadoras de última generación para mejorar la enseñanza de tecnología.",
+      "resumen": "Inauguración del nuevo laboratorio de computación",
+      "categoria": "infraestructura",
+      "imagen": null,
+      "autor": "admin",
+      "fecha_publicacion": "2025-11-25",
+      "destacada": true,
+      "visitas": 145
+    },
+    {
+      "id": 2,
+      "titulo": "Estudiantes Ganan Concurso Regional de Matemáticas",
+      "contenido": "Felicitamos a nuestros estudiantes Pedro Sánchez y Sofia Ramírez por obtener el primer lugar en el Concurso Regional de Matemáticas 2025.",
+      "resumen": "Primer lugar en concurso regional",
+      "categoria": "logros",
+      "imagen": null,
+      "autor": "maestro1",
+      "fecha_publicacion": "2025-11-22",
+      "destacada": true,
+      "visitas": 203
+    },
+    {
+      "id": 3,
+      "titulo": "Nuevos Horarios de Biblioteca",
+      "contenido": "A partir del 1 de diciembre, la biblioteca escolar extenderá su horario de atención de lunes a viernes de 7:00 AM a 6:00 PM.",
+      "resumen": "Extensión de horarios de biblioteca",
+      "categoria": "servicios",
+      "imagen": null,
+      "autor": "director",
+      "fecha_publicacion": "2025-11-20",
+      "destacada": false,
+      "visitas": 87
+    },
+    {
+      "id": 4,
+      "titulo": "Taller de Lectura para Padres",
+      "contenido": "Invitamos a todos los padres de familia a participar en el taller 'Cómo fomentar la lectura en casa' que se realizará el próximo sábado.",
+      "resumen": "Taller de lectura para padres",
+      "categoria": "talleres",
+      "imagen": null,
+      "autor": "maestro2",
+      "fecha_publicacion": "2025-11-18",
+      "destacada": false,
+      "visitas": 56
+    }
+  ],
+  
+  "notificaciones": {
+    "maestro1": [
+      {
+        "id": 1,
+        "tipo": "evento",
+        "titulo": "Nuevo evento programado",
+        "mensaje": "Se ha programado la Reunión de Padres de Familia para el 5 de diciembre",
+        "fecha": "2025-11-20",
+        "leida": false,
+        "referencia_id": 1,
+        "referencia_tipo": "evento"
+      },
+      {
+        "id": 2,
+        "tipo": "noticia",
+        "titulo": "Tu noticia fue publicada",
+        "mensaje": "La noticia 'Estudiantes Ganan Concurso Regional de Matemáticas' ha sido publicada exitosamente",
+        "fecha": "2025-11-22",
+        "leida": true,
+        "referencia_id": 2,
+        "referencia_tipo": "noticia"
+      }
+    ],
+    "maestro2": [
+      {
+        "id": 3,
+        "tipo": "evento",
+        "titulo": "Recordatorio de evento",
+        "mensaje": "La Feria de Ciencias 2025 se realizará el 15 de diciembre",
+        "fecha": "2025-11-18",
+        "leida": false,
+        "referencia_id": 2,
+        "referencia_tipo": "evento"
+      }
+    ],
+    "profesor": [],
+    "estudiante1": [
+      {
+        "id": 4,
+        "tipo": "evento",
+        "titulo": "Nuevo evento: Feria de Ciencias 2025",
+        "mensaje": "Se ha programado la Feria de Ciencias 2025 para el 15 de diciembre en el Patio Central",
+        "fecha": "2025-11-18",
+        "leida": false,
+        "referencia_id": 2,
+        "referencia_tipo": "evento"
+      },
+      {
+        "id": 5,
+        "tipo": "noticia",
+        "titulo": "¡Felicitaciones!",
+        "mensaje": "Has sido mencionado en la noticia 'Estudiantes Ganan Concurso Regional de Matemáticas'",
+        "fecha": "2025-11-22",
+        "leida": false,
+        "referencia_id": 2,
+        "referencia_tipo": "noticia"
+      }
+    ],
+    "estudiante2": [
+      {
+        "id": 6,
+        "tipo": "evento",
+        "titulo": "Vacaciones de Invierno",
+        "mensaje": "Las vacaciones de invierno inician el 20 de diciembre",
+        "fecha": "2025-11-15",
+        "leida": true,
+        "referencia_id": 3,
+        "referencia_tipo": "evento"
+      }
+    ],
+    "alumno": [
+      {
+        "id": 7,
+        "tipo": "noticia",
+        "titulo": "¡Felicitaciones!",
+        "mensaje": "Has sido mencionado en la noticia 'Estudiantes Ganan Concurso Regional de Matemáticas'",
+        "fecha": "2025-11-22",
+        "leida": false,
+        "referencia_id": 2,
+        "referencia_tipo": "noticia"
+      }
+    ]
+  },
+  
+  "estadisticas": {
+    "total_usuarios": 8,
+    "total_administradores": 2,
+    "total_maestros": 3,
+    "total_estudiantes": 3,
+    "total_eventos": 3,
+    "total_noticias": 4,
+    "total_notificaciones": 7
+  },
+  
+  "categorias_noticias": [
+    "infraestructura",
+    "logros",
+    "servicios",
+    "talleres",
+    "deportes",
+    "cultura",
+    "avisos"
+  ],
+  
+  "tipos_eventos": [
+    "reunion",
+    "evento_academico",
+    "evento_deportivo",
+    "evento_cultural",
+    "vacaciones",
+    "examen",
+    "ceremonia"
+  ],
+  
+  "tipos_notificaciones": [
+    "evento",
+    "noticia",
+    "sistema",
+    "recordatorio"
+  ],
+  
+  "notas_sistema": [
+    "Este archivo muestra la estructura de la base de datos del sistema",
+    "Las contraseñas están en texto plano solo para propósitos de demostración",
+    "En producción, las contraseñas deben estar encriptadas",
+    "Los datos se almacenan en memoria (JavaScript) y se pierden al recargar la página",
+    "Los eventos y noticias pueden ser creados por administradores y maestros",
+    "Las noticias destacadas aparecen en la página principal",
+    "Las notificaciones se envían automáticamente cuando se crean eventos o noticias",
+    "Cada usuario tiene su propio buzón de notificaciones"
+  ]
+}

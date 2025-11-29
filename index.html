@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio San José - Portal Educativo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+
+        .login-btn {
+            background: #ffd700;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .login-btn.logout {
+            background: #dc3545;
+            color: white;
+        }
+
+        .login-btn.logout:hover {
+            background: #c82333;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('data:image/svg+xml;charset=utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><circle fill="%23764ba2" cx="200" cy="150" r="100" opacity="0.3"/><circle fill="%23ffd700" cx="800" cy="400" r="80" opacity="0.2"/></svg>');
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-size: cover;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: #ffd700;
+            color: #333;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.3);
+        }
+
+        .section {
+            padding: 4rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input, 
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .dashboard {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .notification-badge {
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+
+        .notification-item {
+            padding: 1rem;
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .notification-item:hover {
+            background: #e9ecef;
+        }
+
+        .notification-item.unread {
+            background: #e7f3ff;
+            border-left-color: #ffd700;
+        }
+
+        .notification-bell {
+            position: relative;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            margin-right: 1rem;
+            transition: all 0.3s;
+        }
+
+        .notification-bell:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .notification-bell-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.4rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .notification-dropdown {
+            display: none;
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            width: 400px;
+            max-width: 90vw;
+            max-height: 500px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 3000;
+            overflow: hidden;
+        }
+
+        .notification-dropdown.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-dropdown-header {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-dropdown-body {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .notification-dropdown-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .notification-dropdown-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notification-dropdown-item.unread {
+            background: #e7f3ff;
+            border-left: 4px solid #ffd700;
+        }
+
+        .notification-dropdown-footer {
+            padding: 0.8rem;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Colegio San José
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#programas">Programas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; align-items: center;">
+                <button class="notification-bell" id="notificationBell" style="display: none;" onclick="toggleNotificationDropdown()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-bell-badge" id="notificationBadge" style="display: none;">0</span>
+                </button>
+                <button class="login-btn" id="authButton" onclick="handleAuthButton()">
+                    <i class="fas fa-user"></i> Iniciar Sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <h1>Colegio San José</h1>
+                <p>Formando líderes del mañana con excelencia académica y valores sólidos</p>
+                <button class="cta-button" onclick="scrollToSection('nosotros')">
+                    Conoce Más <i class="fas fa-arrow-down"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="nosotros">
+            <h2>Sobre Nosotros</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-history"></i>
+                    <h3>Nuestra Historia</h3>
+                    <p>Con más de 50 años de experiencia educativa, el Colegio San José ha sido pionero en la formación integral de estudiantes.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Nuestra Visión</h3>
+                    <p>Ser reconocidos como una institución educativa líder, formando ciudadanos íntegros y comprometidos.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Nuestra Misión</h3>
+                    <p>Brindar educación de calidad, promoviendo el desarrollo integral de nuestros estudiantes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section class="section" id="programas">
+            <h2>Nuestros Programas</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-baby"></i>
+                    <h3>Preescolar</h3>
+                    <p>Programa integral para niños de 3 a 5 años, enfocado en el desarrollo de habilidades básicas.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-child"></i>
+                    <h3>Primaria</h3>
+                    <p>Educación básica primaria con énfasis en competencias fundamentales.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Bachillerato</h3>
+                    <p>Formación media preparando estudiantes para la educación superior.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contacto">
+            <h2>Contacto</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Dirección</h3>
+                    <p>Calle 123 #45-67<br>Sincelejo, Sucre<br>Colombia</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Teléfono</h3>
+                    <p>+57 (5) 123-4567<br>+57 300 123 4567</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>info@colegiosanjose.edu.co<br>admisiones@colegiosanjose.edu.co</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Dropdown -->
+    <div id="notificationDropdown" class="notification-dropdown">
+        <div class="notification-dropdown-header">
+            <h4 style="margin: 0;"><i class="fas fa-bell"></i> Notificaciones</h4>
+            <button onclick="toggleNotificationDropdown()" style="background: transparent; border: none; color: white; font-size: 1.2rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-dropdown-body" id="notificationDropdownBody">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="notification-dropdown-footer">
+            <button onclick="markAllAsReadFromDropdown()" style="background: #667eea; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                <i class="fas fa-check-double"></i> Marcar todas como leídas
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 2rem;">Iniciar Sesión</h2>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Rol:</label>
+                    <select id="role" name="role" required>
+                        <option value="">Seleccionar rol</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="maestro">Maestro</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h1 id="dashboard-title">Panel de Control</h1>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-user"></i> Perfil</h3>
+                    <p id="user-info">Información del usuario</p>
+                </div>
+                <div class="dashboard-card" id="notifications-content">
+                    <!-- Notifications will be loaded here -->
+                </div>
+                <div class="dashboard-card" id="news-content">
+                    <!-- News content will be loaded here -->
+                </div>
+                <div class="dashboard-card" id="events-content">
+                    <!-- Events content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+
+        // News database
+        let newsDatabase = [];
+        let newsIdCounter = 1;
+
+        // Events database
+        let eventsDatabase = [];
+        let eventIdCounter = 1;
+
+        // Notifications database
+        let notificationsDatabase = {};
+
+        // Database of valid users
+        const validUsers = {
+            // Administradores
+            'admin': { password: 'admin123', role: 'admin', fullName: 'Juan Pérez' },
+            'director': { password: 'director123', role: 'admin', fullName: 'María González' },
+            
+            // Maestros
+            'maestro1': { password: 'maestro123', role: 'maestro', fullName: 'Carlos Rodríguez' },
+            'maestro2': { password: 'maestro123', role: 'maestro', fullName: 'Ana Martínez' },
+            'profesor': { password: 'profesor123', role: 'maestro', fullName: 'Luis Fernández' },
+            
+            // Estudiantes
+            'estudiante1': { password: 'est123', role: 'estudiante', fullName: 'Pedro Sánchez' },
+            'estudiante2': { password: 'est123', role: 'estudiante', fullName: 'Laura Torres' },
+            'alumno': { password: 'alumno123', role: 'estudiante', fullName: 'Sofia Ramírez' }
+        };
+
+        // Initialize notifications for all users
+        for (const username in validUsers) {
+            if (validUsers[username].role !== 'admin') {
+                notificationsDatabase[username] = [];
+            }
+        }
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        // Handle auth button (login/logout)
+        function handleAuthButton() {
+            if (currentUser) {
+                logout();
+            } else {
+                openLoginModal();
+            }
+        }
+
+        // Update auth button appearance
+        function updateAuthButton() {
+            const authButton = document.getElementById('authButton');
+            const notificationBell = document.getElementById('notificationBell');
+            
+            if (currentUser) {
+                authButton.innerHTML = '<i class="fas fa-sign-out-alt"></i> Cerrar Sesión';
+                authButton.classList.add('logout');
+                
+                // Show notification bell for students and teachers
+                if (currentUser.role !== 'admin') {
+                    notificationBell.style.display = 'block';
+                    updateNotificationBadge();
+                } else {
+                    notificationBell.style.display = 'none';
+                }
+            } else {
+                authButton.innerHTML = '<i class="fas fa-user"></i> Iniciar Sesión';
+                authButton.classList.remove('logout');
+                notificationBell.style.display = 'none';
+            }
+        }
+
+        // Update notification badge
+        function updateNotificationBadge() {
+            if (!currentUser || currentUser.role === 'admin') return;
+            
+            const userNotifications = notificationsDatabase[currentUser.username] || [];
+            const unreadCount = userNotifications.filter(n => !n.leida).length;
+            const badge = document.getElementById('notificationBadge');
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Toggle notification dropdown
+        function toggleNotificationDropdown() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('show');
+            
+            if (dropdown.classList.contains('show')) {
+                loadNotificationDropdown();
+            }
+        }
+
+        // Load notification dropdown
+        function loadNotificationDropdown() {
+            if (!currentUser || currentUser.role === 'admin') return;
+            
+            const userNotifications = notificationsDatabase[currentUser.username] || [];
+            const dropdownBody = document.getElementById('notificationDropdownBody');
+            
+            if (userNotifications.length === 0) {
+                dropdownBody.innerHTML = '<p style="text-align: center; color: #6c757d; padding: 2rem;">No tienes notificaciones.</p>';
+                return;
+            }
+            
+            let html = '';
+            userNotifications.forEach(notification => {
+                const unreadClass = notification.leida ? '' : 'unread';
+                html += `<div class="notification-dropdown-item ${unreadClass}" onclick="markAsReadFromDropdown(${notification.id})">`;
+                html += `<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.3rem;">`;
+                html += `<strong style="color: #667eea; flex: 1; font-size: 0.95rem;">${notification.titulo}</strong>`;
+                if (!notification.leida) {
+                    html += `<span style="background: #ffd700; color: #333; padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem; font-weight: bold;">NUEVA</span>`;
+                }
+                html += `</div>`;
+                html += `<p style="margin: 0.5rem 0; font-size: 0.85rem; color: #333;">${notification.mensaje}</p>`;
+                html += `<small style="color: #6c757d; font-size: 0.75rem;"><i class="fas fa-clock"></i> ${notification.fecha}</small>`;
+                html += `</div>`;
+            });
+            
+            dropdownBody.innerHTML = html;
+        }
+
+        // Mark notification as read from dropdown
+        function markAsReadFromDropdown(notificationId) {
+            const userNotifications = notificationsDatabase[currentUser.username];
+            const notification = userNotifications.find(n => n.id === notificationId);
+            if (notification) {
+                notification.leida = true;
+                updateNotificationBadge();
+                loadNotificationDropdown();
+                
+                // Update dashboard if visible
+                if (document.getElementById('dashboard').style.display === 'block') {
+                    displayNotifications();
+                }
+            }
+        }
+
+        // Mark all as read from dropdown
+        function markAllAsReadFromDropdown() {
+            if (!currentUser || currentUser.role === 'admin') return;
+            
+            const userNotifications = notificationsDatabase[currentUser.username];
+            userNotifications.forEach(n => n.leida = true);
+            updateNotificationBadge();
+            loadNotificationDropdown();
+            
+            // Update dashboard if visible
+            if (document.getElementById('dashboard').style.display === 'block') {
+                displayNotifications();
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('notificationDropdown');
+            const bell = document.getElementById('notificationBell');
+            
+            if (dropdown && bell && !dropdown.contains(event.target) && !bell.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Login handling
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const selectedRole = document.getElementById('role').value;
+
+            if (!username || !password || !selectedRole) {
+                showLoginError('Por favor, completa todos los campos');
+                return;
+            }
+
+            if (!validUsers[username]) {
+                showLoginError('Usuario no encontrado');
+                return;
+            }
+
+            const user = validUsers[username];
+
+            if (user.password !== password) {
+                showLoginError('Contraseña incorrecta');
+                return;
+            }
+
+            if (user.role !== selectedRole) {
+                showLoginError('El rol seleccionado no coincide con este usuario');
+                return;
+            }
+
+            // Successful login
+            currentUser = {
+                username: username,
+                fullName: user.fullName,
+                role: user.role
+            };
+
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+
+            updateDashboard();
+            updateAuthButton();
+            closeLoginModal();
+
+            document.querySelector('.login-form').reset();
+            clearLoginError();
+        }
+
+        // Show login error message
+        function showLoginError(message) {
+            let errorDiv = document.getElementById('login-error');
+            
+            if (!errorDiv) {
+                errorDiv = document.createElement('div');
+                errorDiv.id = 'login-error';
+                errorDiv.style.cssText = 'background: #dc3545; color: white; padding: 0.8rem; border-radius: 5px; margin-bottom: 1rem; text-align: center;';
+                
+                const form = document.querySelector('.login-form');
+                form.insertBefore(errorDiv, form.firstChild);
+            }
+            
+            errorDiv.textContent = message;
+        }
+
+        // Clear login error message
+        function clearLoginError() {
+            const errorDiv = document.getElementById('login-error');
+            if (errorDiv) {
+                errorDiv.remove();
+            }
+        }
+
+        // Update dashboard based on user role
+        function updateDashboard() {
+            const dashboardTitle = document.getElementById('dashboard-title');
+            const userInfo = document.getElementById('user-info');
+
+            dashboardTitle.textContent = `Panel de ${currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)}`;
+            userInfo.innerHTML = `
+                <strong>Nombre:</strong> ${currentUser.fullName}<br>
+                <strong>Usuario:</strong> ${currentUser.username}<br>
+                <strong>Rol:</strong> ${currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)}
+            `;
+
+            // Role-specific content
+            switch(currentUser.role) {
+                case 'estudiante':
+                case 'maestro':
+                    displayNotifications();
+                    displayNews();
+                    displayEvents();
+                    break;
+                case 'admin':
+                    displayAdminNews();
+                    displayAdminEvents();
+                    document.getElementById('notifications-content').style.display = 'none';
+                    break;
+            }
+        }
+
+        // ========== NOTIFICATIONS FUNCTIONS ==========
+        
+        // Display notifications
+        function displayNotifications() {
+            const notificationsContent = document.getElementById('notifications-content');
+            const userNotifications = notificationsDatabase[currentUser.username] || [];
+            const unreadCount = userNotifications.filter(n => !n.leida).length;
+            
+            let html = `<h3><i class="fas fa-bell"></i> Notificaciones`;
+            if (unreadCount > 0) {
+                html += `<span class="notification-badge">${unreadCount}</span>`;
+            }
+            html += `</h3>`;
+            
+            if (userNotifications.length === 0) {
+                html += '<p style="text-align: center; color: #6c757d; padding: 2rem;">No tienes notificaciones.</p>';
+            } else {
+                html += '<div style="max-height: 400px; overflow-y: auto;">';
+                
+                userNotifications.forEach(notification => {
+                    const unreadClass = notification.leida ? '' : 'unread';
+                    html += `<div class="notification-item ${unreadClass}" onclick="markAsRead(${notification.id})">`;
+                    html += `<div style="display: flex; justify-content: between; align-items: start; margin-bottom: 0.3rem;">`;
+                    html += `<strong style="color: #667eea; flex: 1;">${notification.titulo}</strong>`;
+                    if (!notification.leida) {
+                        html += `<span style="background: #ffd700; color: #333; padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.75rem; font-weight: bold;">NUEVA</span>`;
+                    }
+                    html += `</div>`;
+                    html += `<p style="margin: 0.5rem 0; font-size: 0.9rem;">${notification.mensaje}</p>`;
+                    html += `<small style="color: #6c757d;"><i class="fas fa-clock"></i> ${notification.fecha}</small>`;
+                    html += `</div>`;
+                });
+                
+                html += '</div>';
+                
+                if (unreadCount > 0) {
+                    html += `<button onclick="markAllAsRead()" style="background: #667eea; color: white; border: none; padding: 0.6rem 1rem; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 1rem;">`;
+                    html += `<i class="fas fa-check-double"></i> Marcar todas como leídas</button>`;
+                }
+            }
+            
+            notificationsContent.innerHTML = html;
+        }
+
+        // Mark notification as read
+        function markAsRead(notificationId) {
+            const userNotifications = notificationsDatabase[currentUser.username];
+            const notification = userNotifications.find(n => n.id === notificationId);
+            if (notification) {
+                notification.leida = true;
+                displayNotifications();
+                updateNotificationBadge();
+            }
+        }
+
+        // Mark all notifications as read
+        function markAllAsRead() {
+            const userNotifications = notificationsDatabase[currentUser.username];
+            userNotifications.forEach(n => n.leida = true);
+            displayNotifications();
+            updateNotificationBadge();
+        }
+
+        // Send notification to users
+        function sendNotification(usernames, tipo, titulo, mensaje, referenciaId = null, referenciaTipo = null) {
+            const fecha = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            usernames.forEach(username => {
+                if (notificationsDatabase[username]) {
+                    const notificationId = Date.now() + Math.random();
+                    notificationsDatabase[username].unshift({
+                        id: notificationId,
+                        tipo: tipo,
+                        titulo: titulo,
+                        mensaje: mensaje,
+                        fecha: fecha,
+                        leida: false,
+                        referencia_id: referenciaId,
+                        referencia_tipo: referenciaTipo
+                    });
+                }
+            });
+            
+            // Update badge if current user is in the list
+            if (currentUser && usernames.includes(currentUser.username)) {
+                updateNotificationBadge();
+            }
+        }
+
+        // ========== NEWS FUNCTIONS ==========
+        
+        // Display admin news management
+        function displayAdminNews() {
+            const newsContent = document.getElementById('news-content');
+            
+            let html = '<h3><i class="fas fa-newspaper"></i> Gestión de Noticias</h3>';
+            
+            html += '<button onclick="showAddNewsForm()" style="background: #28a745; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 5px; cursor: pointer; font-weight: bold; margin-bottom: 1rem; width: 100%;">';
+            html += '<i class="fas fa-plus"></i> Publicar Nueva Noticia</button>';
+            
+            html += '<div id="addNewsForm" style="display: none; background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">';
+            html += '<h4 style="color: #667eea; margin-bottom: 1rem;">Nueva Noticia</h4>';
+            html += '<div style="margin-bottom: 1rem;">';
+            html += '<label style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Título:</label>';
+            html += '<input type="text" id="newsTitle" placeholder="Título de la noticia" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 5px; box-sizing: border-box;">';
+            html += '</div>';
+            html += '<div style="margin-bottom: 1rem;">';
+            html += '<label style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Contenido:</label>';
+            html += '<textarea id="newsContent" placeholder="Contenido de la noticia" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 5px; box-sizing: border-box; min-height: 120px;"></textarea>';
+            html += '</div>';
+            html += '<div style="display: flex; gap: 0.5rem;">';
+            html += '<button onclick="createNews()" style="flex: 1; background: #28a745; color: white; border: none; padding: 0.6rem; border-radius: 5px; cursor: pointer; font-weight: bold;">';
+            html += '<i class="fas fa-save"></i> Publicar</button>';
+            html += '<button onclick="hideAddNewsForm()" style="flex: 1; background: #6c757d; color: white; border: none; padding: 0.6rem; border-radius: 5px; cursor: pointer; font-weight: bold;">';
+            html += '<i class="fas fa-times"></i> Cancelar</button>';
+            html += '</div></div>';
+            
+            html += '<div id="newsList">';
+            html += generateAdminNewsList();
+            html += '</div>';
+            
+            newsContent.innerHTML = html;
+        }
+
+        // Generate admin news list
+        function generateAdminNewsList() {
+            if (newsDatabase.length === 0) {
+                return '<p style="text-align: center; color: #6c757d; padding: 2rem;">No hay noticias publicadas.</p>';
+            }
+            
+            let html = '<div style="display: grid; gap: 1rem;">';
+            
+            newsDatabase.forEach(news => {
+                html += `<div style="background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid #e9ecef; box-sizing: border-box;">`;
+                html += `<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">`;
+                html += `<div style="flex: 1; min-width: 200px;">`;
+                html += `<h4 style="margin: 0 0 0.5rem 0; color: #667eea; word-wrap: break-word;">${news.title}</h4>`;
+                html += `<div style="color: #6c757d; font-size: 0.85rem;">`;
+                html += `<i class="fas fa-calendar"></i> ${news.date}`;
+                html += `</div></div>`;
+                html += `<button onclick="deleteNews(${news.id})" style="background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; white-space: nowrap;">`;
+                html += `<i class="fas fa-trash"></i> Eliminar</button>`;
+                html += `</div>`;
+                html += `<p style="margin: 0; word-wrap: break-word;">${news.content}</p>`;
+                html += `</div>`;
+            });
+            
+            html += '</div>';
+            return html;
+        }
+
+        // Display news for users
+        function displayNews() {
+            const newsContent = document.getElementById('news-content');
+            
+            let html = '<h3><i class="fas fa-newspaper"></i> Noticias</h3>';
+            
+            if (newsDatabase.length === 0) {
+                html += '<p style="text-align: center; color: #6c757d; padding: 2rem;">No hay noticias disponibles.</p>';
+            } else {
+                html += '<div style="display: grid; gap: 1rem; max-height: 400px; overflow-y: auto;">';
+                
+                newsDatabase.forEach(news => {
+                    html += `<div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">`;
+                    html += `<h4 style="margin: 0 0 0.5rem 0; color: #667eea; word-wrap: break-word;">${news.title}</h4>`;
+                    html += `<div style="color: #6c757d; font-size: 0.85rem; margin-bottom: 0.8rem;">`;
+                    html += `<i class="fas fa-calendar"></i> ${news.date}`;
+                    html += `</div>`;
+                    html += `<p style="margin: 0; word-wrap: break-word; line-height: 1.6;">${news.content}</p>`;
+                    html += `</div>`;
+                });
+                
+                html += '</div>';
+            }
+            
+            newsContent.innerHTML = html;
+        }
+
+        // Show add news form
+        function showAddNewsForm() {
+            document.getElementById('addNewsForm').style.display = 'block';
+        }
+
+        // Hide add news form
+        function hideAddNewsForm() {
+            document.getElementById('addNewsForm').style.display = 'none';
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsContent').value = '';
+        }
+
+        // Create news
+        function createNews() {
+            const title = document.getElementById('newsTitle').value.trim();
+            const content = document.getElementById('newsContent').value.trim();
+            
+            if (!title || !content) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+            
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const newNews = {
+                id: newsIdCounter++,
+                title: title,
+                content: content,
+                date: dateStr,
+                createdBy: currentUser.username
+            };
+            
+            newsDatabase.unshift(newNews);
+            
+            // Send notifications to all students and teachers
+            const recipients = Object.keys(validUsers).filter(u => validUsers[u].role !== 'admin');
+            sendNotification(recipients, 'noticia', 'Nueva Noticia Publicada', `${title}`, newNews.id, 'noticia');
+            
+            document.getElementById('newsList').innerHTML = generateAdminNewsList();
+            hideAddNewsForm();
+            
+            alert('Noticia publicada exitosamente');
+        }
+
+        // Delete news
+        function deleteNews(newsId) {
+            if (!confirm('¿Estás seguro de eliminar esta noticia?')) {
+                return;
+            }
+            
+            const index = newsDatabase.findIndex(n => n.id === newsId);
+            if (index !== -1) {
+                newsDatabase.splice(index, 1);
+                document.getElementById('newsList').innerHTML = generateAdminNewsList();
+                alert('Noticia eliminada');
+            }
+        }
+
+        // ========== EVENTS FUNCTIONS ==========
+        
+        // Display admin events management
+        function displayAdminEvents() {
+            const eventsContent = document.getElementById('events-content');
+            
+            let html = '<h3><i class="fas fa-calendar-alt"></i> Gestión de Eventos</h3>';
+            
+            html += '<button onclick="showAddEventForm()" style="background: #28a745; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 5px; cursor: pointer; font-weight: bold; margin-bottom: 1rem; width: 100%;">';
+            html += '<i class="fas fa-plus"></i> Agregar Nuevo Evento</button>';
+            
+            html += '<div id="addEventForm" style="display: none; background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">';
+            html += '<h4 style="color: #667eea; margin-bottom: 1rem;">Nuevo Evento</h4>';
+            html += '<div style="margin-bottom: 1rem;">';
+            html += '<label style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Título del Evento:</label>';
+            html += '<input type="text" id="eventTitle" placeholder="Ej: Día del Estudiante" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 5px; box-sizing: border-box;">';
+            html += '</div>';
+            html += '<div style="margin-bottom: 1rem;">';
+            html += '<label style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Fecha:</label>';
+            html += '<input type="date" id="eventDate" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 5px; box-sizing: border-box;">';
+            html += '</div>';
+            html += '<div style="margin-bottom: 1rem;">';
+            html += '<label style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Descripción:</label>';
+            html += '<textarea id="eventDescription" placeholder="Descripción del evento" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 5px; box-sizing: border-box; min-height: 80px;"></textarea>';
+            html += '</div>';
+            html += '<div style="display: flex; gap: 0.5rem;">';
+            html += '<button onclick="addNewEvent()" style="flex: 1; background: #28a745; color: white; border: none; padding: 0.6rem; border-radius: 5px; cursor: pointer; font-weight: bold;">';
+            html += '<i class="fas fa-save"></i> Guardar</button>';
+            html += '<button onclick="hideAddEventForm()" style="flex: 1; background: #6c757d; color: white; border: none; padding: 0.6rem; border-radius: 5px; cursor: pointer; font-weight: bold;">';
+            html += '<i class="fas fa-times"></i> Cancelar</button>';
+            html += '</div></div>';
+            
+            html += '<div id="eventsList">';
+            html += generateAdminEventsList();
+            html += '</div>';
+            
+            eventsContent.innerHTML = html;
+        }
+
+        // Generate admin events list
+        function generateAdminEventsList() {
+            if (eventsDatabase.length === 0) {
+                return '<p style="text-align: center; color: #6c757d; padding: 2rem;">No hay eventos programados.</p>';
+            }
+            
+            const sortedEvents = [...eventsDatabase].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            let html = '<div style="display: grid; gap: 1rem;">';
+            
+            sortedEvents.forEach(event => {
+                const eventDate = new Date(event.date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const isPast = eventDate < today;
+                
+                html += `<div style="background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid ${isPast ? '#dc3545' : '#28a745'}; box-sizing: border-box; opacity: ${isPast ? '0.7' : '1'};">`;
+                html += `<div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">`;
+                html += `<div style="flex: 1; min-width: 200px;">`;
+                html += `<h4 style="margin: 0 0 0.5rem 0; color: #667eea; word-wrap: break-word;">${event.title}</h4>`;
+                html += `<div style="color: #6c757d; font-size: 0.9rem; margin-bottom: 0.5rem;">`;
+                html += `<i class="fas fa-calendar"></i> ${event.dateFormatted}`;
+                html += `</div>`;
+                html += `<p style="margin: 0; word-wrap: break-word;">${event.description}</p>`;
+                html += `</div>`;
+                html += `<button onclick="deleteEvent(${event.id})" style="background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; white-space: nowrap;">`;
+                html += `<i class="fas fa-trash"></i> Eliminar</button>`;
+                html += `</div></div>`;
+            });
+            
+            html += '</div>';
+            return html;
+        }
+
+        // Display events for users
+        function displayEvents() {
+            const eventsContent = document.getElementById('events-content');
+            
+            let html = '<h3><i class="fas fa-calendar-alt"></i> Calendario de Eventos</h3>';
+            
+            if (eventsDatabase.length === 0) {
+                html += '<p style="text-align: center; color: #6c757d; padding: 2rem;">No hay eventos programados.</p>';
+            } else {
+                const sortedEvents = [...eventsDatabase].sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const upcomingEvents = sortedEvents.filter(e => new Date(e.date) >= today);
+                const pastEvents = sortedEvents.filter(e => new Date(e.date) < today);
+                
+                html += '<div style="max-height: 400px; overflow-y: auto;">';
+                
+                if (upcomingEvents.length > 0) {
+                    html += '<h4 style="color: #28a745; margin-bottom: 1rem;"><i class="fas fa-clock"></i> Próximos Eventos</h4>';
+                    html += '<div style="display: grid; gap: 1rem; margin-bottom: 2rem;">';
+                    
+                    upcomingEvents.forEach(event => {
+                        html += `<div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #28a745; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">`;
+                        html += `<h4 style="margin: 0 0 0.5rem 0; color: #667eea; word-wrap: break-word;">${event.title}</h4>`;
+                        html += `<div style="color: #28a745; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem;">`;
+                        html += `<i class="fas fa-calendar-check"></i> ${event.dateFormatted}`;
+                        html += `</div>`;
+                        html += `<p style="margin: 0; word-wrap: break-word; line-height: 1.6;">${event.description}</p>`;
+                        html += `</div>`;
+                    });
+                    
+                    html += '</div>';
+                }
+                
+                if (pastEvents.length > 0) {
+                    html += '<h4 style="color: #6c757d; margin-bottom: 1rem;"><i class="fas fa-history"></i> Eventos Pasados</h4>';
+                    html += '<div style="display: grid; gap: 1rem;">';
+                    
+                    pastEvents.forEach(event => {
+                        html += `<div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6c757d; box-shadow: 0 2px 5px rgba(0,0,0,0.1); opacity: 0.7;">`;
+                        html += `<h4 style="margin: 0 0 0.5rem 0; color: #667eea; word-wrap: break-word;">${event.title}</h4>`;
+                        html += `<div style="color: #6c757d; font-size: 0.9rem; margin-bottom: 0.5rem;">`;
+                        html += `<i class="fas fa-calendar"></i> ${event.dateFormatted}`;
+                        html += `</div>`;
+                        html += `<p style="margin: 0; word-wrap: break-word; line-height: 1.6;">${event.description}</p>`;
+                        html += `</div>`;
+                    });
+                    
+                    html += '</div>';
+                }
+                
+                html += '</div>';
+            }
+            
+            eventsContent.innerHTML = html;
+        }
+
+        // Show add event form
+        function showAddEventForm() {
+            document.getElementById('addEventForm').style.display = 'block';
+        }
+
+        // Hide add event form
+        function hideAddEventForm() {
+            document.getElementById('addEventForm').style.display = 'none';
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventDescription').value = '';
+        }
+
+        // Create event
+        function addNewEvent() {
+            const title = document.getElementById('eventTitle').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const description = document.getElementById('eventDescription').value.trim();
+            
+            if (!title || !date || !description) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+            
+            const dateParts = date.split('-');
+            const year = parseInt(dateParts[0]);
+            const month = parseInt(dateParts[1]) - 1;
+            const day = parseInt(dateParts[2]);
+            
+            const eventDate = new Date(year, month, day);
+            
+            const dateFormatted = eventDate.toLocaleDateString('es-ES', { 
+                weekday: 'long',
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            const newEvent = {
+                id: eventIdCounter++,
+                title: title,
+                date: date,
+                dateFormatted: dateFormatted,
+                description: description,
+                createdBy: currentUser.username
+            };
+            
+            eventsDatabase.push(newEvent);
+            
+            // Send notifications to all students and teachers
+            const recipients = Object.keys(validUsers).filter(u => validUsers[u].role !== 'admin');
+            sendNotification(recipients, 'evento', 'Nuevo Evento Programado', `${title} - ${dateFormatted}`, newEvent.id, 'evento');
+            
+            document.getElementById('eventsList').innerHTML = generateAdminEventsList();
+            hideAddEventForm();
+            
+            alert('Evento agregado exitosamente');
+        }
+
+        // Delete event
+        function deleteEvent(eventId) {
+            if (!confirm('¿Estás seguro de eliminar este evento?')) {
+                return;
+            }
+            
+            const index = eventsDatabase.findIndex(e => e.id === eventId);
+            if (index !== -1) {
+                eventsDatabase.splice(index, 1);
+                document.getElementById('eventsList').innerHTML = generateAdminEventsList();
+                alert('Evento eliminado');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+            updateAuthButton();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                closeLoginModal();
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    scrollToSection(targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
